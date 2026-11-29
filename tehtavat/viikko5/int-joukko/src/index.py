@@ -1,8 +1,10 @@
-import unittest
-from int_joukko import IntJoukko
+"""int-joukko"""
 
+from int_joukko import IntJoukko
+# for commit
 
 def main():
+    """for commit"""
     joukko = IntJoukko()
 
     joukko.lisaa(1)
