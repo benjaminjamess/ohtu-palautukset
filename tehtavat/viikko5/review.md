@@ -1,0 +1,1 @@
+Tarkastelusta ei ollut paljoakaan hyötyä, sillä en saanut copilotilta oikeastaan ​​mitään merkityksellisiä neuvoja. GitHubin merge funktio oli kuitenkin hyödyllinen, sillä en ollut aiemmin käyttänyt sitä. Työkalu voisi tosin olla hyödyllinen, jos se antaisi selkeitä ohjeita, varsinkin kun sellaisten branch yhdistäminen, joissa on merkittäviä ongelmia, on usein hankalaa.
