@@ -1,0 +1,2 @@
+Copilot ehdotti hyvää ratkaisua, joka vaikutti varsin suoraviivaiselta, joskin yksinkertaiselta. Kävin koodin läpi ja ymmärsin suurimman osan siitä, mutta mukana oli joitakin kohtia, jotka olen itse toteuttanut Flaskia käyttäessäni toisin, esimerkiksi `application.post`-metodin käyttö `application.route`-metodin sijaan sekä 303-tilakoodin hyödyntäminen. Tekoäly lisäsi myös testejä, jotka vaikuttivat loogisilta.
+
