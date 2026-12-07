@@ -9,10 +9,60 @@ class Komento(Enum):
     KUMOA = 4
 
 
+class Summa:
+    def __init__(self, sovelluslogiikka, arvo):
+        self._sovelluslogiikka = sovelluslogiikka
+        self._arvo = arvo
+
+    def suorita(self):
+        self._vanha_arvo = self._sovelluslogiikka.arvo()
+        self._sovelluslogiikka.plus(self._arvo)
+
+    def kumoa(self):
+        self._sovelluslogiikka.aseta_arvo(self._vanha_arvo)
+
+
+class Erotus:
+    def __init__(self, sovelluslogiikka, arvo):
+        self._sovelluslogiikka = sovelluslogiikka
+        self._arvo = arvo
+
+    def suorita(self):
+        self._vanha_arvo = self._sovelluslogiikka.arvo()
+        self._sovelluslogiikka.miinus(self._arvo)
+
+    def kumoa(self):
+        self._sovelluslogiikka.aseta_arvo(self._vanha_arvo)
+
+
+class Nollaus:
+    def __init__(self, sovelluslogiikka):
+        self._sovelluslogiikka = sovelluslogiikka
+
+    def suorita(self):
+        self._vanha_arvo = self._sovelluslogiikka.arvo()
+        self._sovelluslogiikka.nollaa()
+
+    def kumoa(self):
+        self._sovelluslogiikka.aseta_arvo(self._vanha_arvo)
+
+
+class Kumoa:
+    def __init__(self, komento):
+        self._komento = komento
+
+    def suorita(self):
+        self._komento.kumoa()
+
+    def kumoa(self):
+        self._komento.suorita()
+
+
 class Kayttoliittyma:
     def __init__(self, sovelluslogiikka, root):
         self._sovelluslogiikka = sovelluslogiikka
         self._root = root
+        self._komento_historia = []
 
     def kaynnista(self):
         self._arvo_var = StringVar()
@@ -62,16 +112,23 @@ class Kayttoliittyma:
         except Exception:
             pass
 
-        if komento == Komento.SUMMA:
-            self._sovelluslogiikka.plus(arvo)
-        elif komento == Komento.EROTUS:
-            self._sovelluslogiikka.miinus(arvo)
-        elif komento == Komento.NOLLAUS:
-            self._sovelluslogiikka.nollaa()
-        elif komento == Komento.KUMOA:
-            pass
+        if komento == Komento.KUMOA:
+            if self._komento_historia:
+                Kumoa(self._komento_historia.pop()).suorita()
+        else:
+            komennot = {
+                Komento.SUMMA: Summa(self._sovelluslogiikka, arvo),
+                Komento.EROTUS: Erotus(self._sovelluslogiikka, arvo),
+                Komento.NOLLAUS: Nollaus(self._sovelluslogiikka)
+            }
+            komento_olio = komennot[komento]
+            komento_olio.suorita()
+            self._komento_historia.append(komento_olio)
 
-        self._kumoa_painike["state"] = constants.NORMAL
+        if self._komento_historia:
+            self._kumoa_painike["state"] = constants.NORMAL
+        else:
+            self._kumoa_painike["state"] = constants.DISABLED
 
         if self._sovelluslogiikka.arvo() == 0:
             self._nollaus_painike["state"] = constants.DISABLED

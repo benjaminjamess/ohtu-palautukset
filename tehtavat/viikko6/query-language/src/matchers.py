@@ -10,6 +10,32 @@ class And:
         return True
 
 
+class Or:
+    def __init__(self, *matchers):
+        self._matchers = matchers
+
+    def test(self, player):
+        for matcher in self._matchers:
+            if matcher.test(player):
+                return True
+
+        return False
+
+
+class All:
+    def test(self, player):
+        _ = player
+        return True
+
+
+class Not:
+    def __init__(self, matcher):
+        self._matcher = matcher
+
+    def test(self, player):
+        return not self._matcher.test(player)
+
+
 class PlaysIn:
     def __init__(self, team):
         self._team = team
@@ -27,3 +53,42 @@ class HasAtLeast:
         player_value = getattr(player, self._attr)
 
         return player_value >= self._value
+
+
+class HasFewerThan:
+    def __init__(self, value, attr):
+        self._matcher = Not(HasAtLeast(value, attr))
+
+    def test(self, player):
+        return self._matcher.test(player)
+
+
+class QueryBuilder:
+    def __init__(self, create_matcher=All):
+        self._create_matcher = create_matcher
+
+    def plays_in(self, team):
+        return QueryBuilder(
+            lambda: And(self._create_matcher(), PlaysIn(team))
+        )
+
+    def has_at_least(self, value, attr):
+        return QueryBuilder(
+            lambda: And(self._create_matcher(), HasAtLeast(value, attr))
+        )
+
+    def has_fewer_than(self, value, attr):
+        return QueryBuilder(
+            lambda: And(self._create_matcher(), HasFewerThan(value, attr))
+        )
+
+    def one_of(self, *queries):
+        return QueryBuilder(
+            lambda: And(
+                self._create_matcher(),
+                Or(*(query._create_matcher() for query in queries))
+            )
+        )
+
+    def build(self):
+        return self._create_matcher()
