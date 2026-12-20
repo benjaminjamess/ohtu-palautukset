@@ -1,23 +1,8 @@
-from peli_tehdas import luo_peli
+from app import app
 
 
 def main():
-    while True:
-        print("Valitse pelataanko"
-              "\n (a) Ihmistä vastaan"
-              "\n (b) Tekoälyä vastaan"
-              "\n (c) Parannettua tekoälyä vastaan"
-              "\nMuilla valinnoilla lopetetaan"
-              )
-
-        peli = luo_peli(input())
-        if peli is None:
-            break
-
-        print(
-            "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
-        )
-        peli.pelaa()
+    app.run(host="127.0.0.1", port=5001, debug=True)
 
 
 if __name__ == "__main__":
