@@ -55,6 +55,10 @@ def create_app(test_config=None):
         if game_state is None:
             return redirect("/")
 
+        tuomari = game_state["tuomari"]
+        if tuomari.voittaja is not None:
+            return redirect("/")
+
         first_move = request.form.get("first_move", "").strip().lower()
         game = game_state["game"]
 
@@ -69,7 +73,6 @@ def create_app(test_config=None):
         else:
             second_move = game._toisen_siirto(first_move)
 
-        tuomari = game_state["tuomari"]
         tuomari.kirjaa_siirto(first_move, second_move)
         game_state["rounds"] += 1
 

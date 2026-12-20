@@ -88,6 +88,15 @@
         .last-round {
             background: #edf7ef;
         }
+        .game-over {
+            background: #edf7ef;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 16px 0;
+            padding: 16px;
+            text-align: center;
+        }
         .error {
             background: #fff0f0;
             color: #9e2525;
@@ -157,11 +166,26 @@
         {% endif %}
 
         <div class="score">
-            <div><strong>{{ game.tuomari.ekan_pisteet }}</strong>Ensimmäinen</div>
+            <div>
+                <strong>{{ game.tuomari.ekan_pisteet }}</strong>
+                {% if mode == "a" %}Ensimmäinen pelaaja{% else %}Sinä{% endif %}
+            </div>
             <div><strong>{{ game.tuomari.tasapelit }}</strong>Tasapelit</div>
-            <div><strong>{{ game.tuomari.tokan_pisteet }}</strong>Toinen / tietokone</div>
+            <div>
+                <strong>{{ game.tuomari.tokan_pisteet }}</strong>
+                {% if mode == "a" %}Toinen pelaaja{% else %}Tietokone{% endif %}
+            </div>
         </div>
 
+        {% if game.tuomari.voittaja %}
+        <div class="game-over" role="status">
+            {% if game.tuomari.voittaja == "eka" %}
+            {% if mode == "a" %}Ensimmäinen pelaaja voitti pelin!{% else %}Sinä voitit pelin!{% endif %}
+            {% else %}
+            {% if mode == "a" %}Toinen pelaaja voitti pelin!{% else %}Tietokone voitti pelin!{% endif %}
+            {% endif %}
+        </div>
+        {% else %}
         {% if mode == "a" %}
         <form action="{{ url_for('move') }}" method="post">
             <div class="player">
@@ -195,6 +219,7 @@
                 </div>
             </div>
         </form>
+        {% endif %}
         {% endif %}
 
         <form action="{{ url_for('reset') }}" method="post">
