@@ -32,3 +32,35 @@ Improved AI Game Can Be Reset
     Get Text  body  *=  Pelaaja vs. parannettu tekoäly
     Click  button >> text=Aloita uusi peli
     Get Text  body  *=  Valitse pelimuoto
+
+Player Wins At Three With A Two-Win Lead
+    Start Player Versus Player
+    Play Player Round  k  s
+    Play Player Round  k  p
+    Play Player Round  k  s
+    Play Player Round  k  s
+    Get Text  body  *=  Ensimmäinen pelaaja voitti pelin!
+    ${play_button_count}=  Get Element Count  button >> text=Pelaa kierros
+    Should Be Equal As Integers  ${play_button_count}  0
+
+Player Continues At Three Wins Without A Two-Win Lead
+    Start Player Versus Player
+    Play Player Round  k  s
+    Play Player Round  k  p
+    Play Player Round  k  s
+    Play Player Round  k  p
+    Play Player Round  k  s
+    ${play_button_count}=  Get Element Count  button >> text=Pelaa kierros
+    Should Be Equal As Integers  ${play_button_count}  1
+    Play Player Round  k  s
+    Get Text  body  *=  Ensimmäinen pelaaja voitti pelin!
+
+*** Keywords ***
+Start Player Versus Player
+    Click  button[name="mode"][value="a"]
+
+Play Player Round
+    [Arguments]  ${first_move}  ${second_move}
+    Click  css=input[name="first_move"][value="${first_move}"]
+    Click  css=input[name="second_move"][value="${second_move}"]
+    Click  button >> text=Pelaa kierros
